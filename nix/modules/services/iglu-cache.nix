@@ -186,7 +186,7 @@ in
       {
         assertion =
           !(
-            cfg.settings.config.reconcile.mode == "authorative"
+            (cfg.settings.config.reconcile.mode or "authorative" == "authorative")
             && (
               cfg.settings.tenants == null
               || (!(hasAttr "api_keys" cfg.settings) || cfg.settings.api_keys == null)
