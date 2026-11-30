@@ -31,6 +31,8 @@ jobs:
                   extra_nix_config: |
                       extra-platforms = aarch64-linux
                       extra-sandbox-paths = /usr/bin
+                      extra-substituters = https://cache.iglu.sh/default
+                      extra-trusted-public-keys = default:3teYalUuZNUQ7sOw4W+nbdBu3odm5tnlIpplvPddXTM=
             - name: Build images
               id: build_images
               run: |
