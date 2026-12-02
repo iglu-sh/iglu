@@ -43,4 +43,14 @@
           checks = import ./nix/tests { inherit pkgs self; };
         };
     };
+
+  nixConfig = {
+    extra-substituters = [
+      "https://cache.iglu.sh/default"
+    ];
+
+    extra-trusted-public-keys = [
+      "default:k/lFAd7AkLalUO1Za316bC7tYclOALWqQqaXRYgSFtU="
+    ];
+  };
 }

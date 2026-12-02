@@ -56,6 +56,6 @@ jobs:
                   CACHIX_SIGNING_KEY: ${{ secrets.CACHIX_SIGNING_KEY }}
               run: |
                   for system in x86_64-linux aarch64-linux; do
-                    echo "Building nix for $system!"
+                    echo "Building Iglu for $system!"
                     cachix watch-exec default -- nix build .#packages.$system.iglu-${{ matrix.component }}-docker
                   done
