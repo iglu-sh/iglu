@@ -1,5 +1,5 @@
 ---
-name: "Build Container"
+name: "Push to cache"
 on:
     push:
         branches:
@@ -40,7 +40,7 @@ jobs:
                   nix profile add cachix
                   mkdir -p ~/.config/cachix
                   echo '
-                  { authToken ="${{ secrets.CACHIX_API_TOKEN}}"
+                  { authToken ="${{ secrets.CACHIX_API_KEY }}"
                     , hostname = "https://cache.iglu.sh/"
                     , binaryCaches =
                       [ { name = "default"
