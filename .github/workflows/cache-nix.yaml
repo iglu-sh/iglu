@@ -39,7 +39,7 @@ jobs:
               run: |
                   nix profile add cachix
                   mkdir -p ~/.config/cachix
-                  echo "
+                  echo '
                   { authToken ="${{ secrets.CACHIX_API_TOKEN}}"
                     , hostname = "https://cache.iglu.sh/"
                     , binaryCaches =
@@ -48,7 +48,7 @@ jobs:
                             "${{ secrets.CACHIX_SIGNING_KEY }}"
                         }
                       ]
-                    }" > ~/.config/cachix/cachix.dhall
+                    }' > ~/.config/cachix/cachix.dhall
 
             - name: Build images
               id: build_images
