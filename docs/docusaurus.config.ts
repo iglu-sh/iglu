@@ -43,7 +43,7 @@ const config: Config = {
                     sidebarPath: "./sidebars.ts",
                     editUrl: "https://github.com/iglu-sh/iglu/tree/main/docs/",
                     docItemComponent: "@theme/ApiItem",
-                    lastVersion: "v0.0.3",
+                    lastVersion: "v0.1.0",
                     versions: {
                         current: {
                             label: "main",

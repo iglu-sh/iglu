@@ -1,0 +1,61 @@
+---
+name: "Build Container"
+on:
+    push:
+        branches:
+            - main
+    release:
+        types: [published, created, edited, deleted, prereleased]
+    workflow_dispatch:
+jobs:
+    build-nix:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            packages: write
+            attestations: write
+            id-token: write
+        strategy:
+            matrix:
+                component:
+                    - builder
+                    - cache
+        steps:
+            - uses: actions/checkout@v4
+            - uses: docker/setup-qemu-action@v3
+              with:
+                  platforms: arm64
+            - uses: cachix/install-nix-action@v31
+              with:
+                  nix_path: nixpkgs=channel:nixos-unstable
+                  extra_nix_config: |
+                      extra-platforms = aarch64-linux
+                      extra-sandbox-paths = /usr/bin
+                      extra-substituters = https://cache.iglu.sh/default
+                      extra-trusted-public-keys = default:3teYalUuZNUQ7sOw4W+nbdBu3odm5tnlIpplvPddXTM=
+
+            - name: Prepare cachix
+              id: prepare_cachix
+              run: |
+                  nix profile add cachix
+                  mkdir -p ~/.config/cachix
+                  echo "
+                  { authToken ="${{ secrets.CACHIX_API_TOKEN}}"
+                    , hostname = "https://cache.iglu.sh/"
+                    , binaryCaches =
+                      [ { name = "default"
+                        , secretKey =
+                            "${{ secrets.CACHIX_SIGNING_KEY }}"
+                        }
+                      ]
+                    }" > ~/.config/cachix/cachix.dhall
+
+            - name: Build images
+              id: build_images
+              env:
+                  CACHIX_SIGNING_KEY: ${{ secrets.CACHIX_SIGNING_KEY }}
+              run: |
+                  for system in x86_64-linux aarch64-linux; do
+                    echo "Building Iglu for $system!"
+                    cachix watch-exec default -- nix build .#packages.$system.iglu-${{ matrix.component }}-docker
+                  done
