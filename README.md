@@ -6,6 +6,7 @@
     <img src="https://github.com/iglu-sh/iglu/actions/workflows/build-docker.yaml/badge.svg" alt="Latest Build">
     <img src="https://github.com/iglu-sh/iglu/actions/workflows/publish-iglu-shared.yml/badge.svg" alt="Shared NPM">
     <img src="https://github.com/iglu-sh/iglu/actions/workflows/publish-iglu-typescript-sdk.yml/badge.svg" alt="Iglu SDK">
+    <img src="https://github.com/iglu-sh/iglu/actions/workflows/cache-nix.yaml/badge.svg" alt="Push to cache">
 </div>
 
 ## Table of Content
