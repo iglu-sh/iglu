@@ -196,6 +196,14 @@ in
           If `services.iglu-cache.settings.config.reconcile.mode = "authorative";` you have to set `api_keys` and `tenants`.
         '';
       }
+      {
+        assertion = lib.all (
+          t:
+          t.signing_method != "server"
+          || lib.any (k: k.tenant == t.name) (lib.attrValues (cfg.settings.keypairs or { }))
+        ) (lib.attrValues (cfg.settings.tenants or { }));
+        message = "A tenant (`services.iglu-cache.settings.tenants.<t_name>.signing_method = \"server\"`) with signing_method 'server' has no related keypair (`services.iglu-cache.settings.keypair.<k_name>.tennant = \"<t_name>\";`)";
+      }
     ];
 
     users = {
