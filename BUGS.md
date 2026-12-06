@@ -87,7 +87,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
 - [X] **15. Filesystem storage: re-pushing an already stored path always fails with 500** 🔍
   - **Where:** `shared/files/FilesystemProvider.ts` `combine()`: when the existing file's hash matches, the parts are deleted but there's no `return`, so the loop below throws "Part file … does not exist". Affects pushing the same path to a second tenant.
 
-- [ ] **16. Filesystem storage: path traversal through client-controlled names** 🔍
+- [X] **16. Filesystem storage: path traversal through client-controlled names** 🔍
   - **Where:** `complete.ts:82` (`cStoreHash`/`cStoreSuffix` → file name), `api/v1/iglu/upload/[tenant]/[uid].ts` (`partNumber` → file name)
   - **Fix:** validate the store hash (`^[0-9a-df-np-sv-z]{32}$`), the suffix (no `/`, nix name charset), and `partNumber` as a positive integer.
 
