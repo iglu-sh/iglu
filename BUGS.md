@@ -115,7 +115,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
   - Derivation insert, `combine()`, link insert, request insert and upload delete run as separate statements. A failure in between (e.g. link insert after a successful derivation + combine) leaves half-written state behind.
   - **Fix:** run the DB writes in one transaction (the DAOs already accept an executor) and clean up the stored file on rollback.
 
-- [ ] **44. `X-Forwarded-For` lists are not split (#5 fix incomplete)** 🔍
+- [X] **44. `X-Forwarded-For` lists are not split (#5 fix incomplete)** 🔍
   - **Where:** `shared/utils/rest/IPFiltering.ts:61-63`
   - In reverse-proxy mode the whole header value is used as the client IP. A proxy that appends (`client, proxy1`) or a client that sends its own XFF produces a value `convert_IP_to_number` can't parse → every such request gets a 403.
   - **Fix:** split on `,`, trim, and take the right-most hop that isn't a trusted proxy.
