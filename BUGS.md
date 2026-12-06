@@ -91,7 +91,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
   - **Where:** `complete.ts:82` (`cStoreHash`/`cStoreSuffix` → file name), `api/v1/iglu/upload/[tenant]/[uid].ts` (`partNumber` → file name)
   - **Fix:** validate the store hash (`^[0-9a-df-np-sv-z]{32}$`), the suffix (no `/`, nix name charset), and `partNumber` as a positive integer.
 
-- [ ] **17. Filesystem storage: upload `PUT` endpoint has no authentication; `store()` isn't awaited** 🔍
+- [X] **17. Filesystem storage: upload `PUT` endpoint has no authentication; `store()` isn't awaited** 🔍
   - **Where:** `api/v1/iglu/upload/[tenant]/[uid].ts`, `FilesystemProvider.store()` (write stream never closed/awaited, errors are lost, responds before the data is flushed). The upload's tenant isn't checked against the URL either.
 
 - [ ] **18. Deployment key `expires_at` is never enforced** 🔍
