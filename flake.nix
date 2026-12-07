@@ -1,7 +1,7 @@
 {
   description = "Flake for the Iglu Project";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     utils.url = "github:gytis-ivaskevicius/flake-utils-plus";
     git-hooks.url = "github:cachix/git-hooks.nix";
     bun2nix = {
