@@ -117,7 +117,10 @@ export const put = [
             );
         }
 
-        if (isNaN(parseInt(verified_query.partNumber)) || parseInt(verified_query.partNumber) < 0) {
+        if (
+            Number.isNaN(parseInt(verified_query.partNumber, 10)) ||
+            parseInt(verified_query.partNumber, 10) < 0
+        ) {
             Logger.debug(
                 `Wasn't able to verify params or query in upload request: Part Number is not a positive integer`,
             );

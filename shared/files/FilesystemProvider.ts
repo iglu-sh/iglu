@@ -240,6 +240,13 @@ export class FilesystemProvider extends StorageProvider {
         // We also need to make sure we do not have any "orphaned" files
         Logger.debug(`Scanning basepath to check for potentially orphaned files`);
         for (const file of all_files) {
+            // Bun.file returns false on the .exists() method if the given path is a directory and we don't want to delete directories (like lost+found on linux because that'd give us an error when unlinking)
+            if (!(await Bun.file(`${FilesystemProvider.basepath}/${file}`).exists())) {
+                Logger.debug(
+                    `Encountered Invalid File or a Directory ${file} that cannot be deleted (Directories won't be deleted by Iglu, if there is one in your Iglu storage path this is the cause of this error)`,
+                );
+                continue;
+            }
             if (!z.uuid().safeParse(file).success) {
                 Logger.debug(`Found missed non-uuid file, deleting it...`);
                 fs.unlinkSync(`${FilesystemProvider.basepath}/${file}`);

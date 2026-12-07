@@ -221,7 +221,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - **Where:** `nix/modules/services/iglu-cache.nix` (lines 29-34, 130, 146, 223-316, 371), `nix/tests/iglu-cache.nix`
   - The module still writes `server.hashing_secret_file`, `server.encryption.secret_file`, `tenants.definitions`/`create_tenants_from_config` and `deployments`, and doesn't set the new `IGLU_*_SECRET(_FILE)` env vars. `hashing.module.ts:27` / `encryption.module.ts:28` throw, and the tenants/`api_keys` layout fails validation. Every `services.iglu-cache.enable = true` host fails on start.
 
-- [ ] **36. `Filesystem.clean()` unlinks non-UUID entries without a directory check or `continue`** 🔍
+- [X] **36. `Filesystem.clean()` unlinks non-UUID entries without a directory check or `continue`** 🔍
   - **Where:** `shared/files/FilesystemProvider.ts:223-226`
   - A directory like `lost+found` (dedicated volume) throws EISDIR → non-optional `filesystem_cleanup.module` fails → exit. Without `continue`, Postgres also passes the non-UUID name to the uuid-typed `getAllForDerivation` query (`schema_pg.ts:101`).
   - **Fix:** check `isDirectory` before unlinking and `continue` after handling a non-UUID entry.
