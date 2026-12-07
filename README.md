@@ -9,6 +9,9 @@
     <img src="https://github.com/iglu-sh/iglu/actions/workflows/cache-nix.yaml/badge.svg" alt="Push to cache">
 </div>
 
+> [!IMPORTANT]
+> Iglu is currently in heavy development so expect breaking changes basically every release. We list all the features, issues and big improvements we are currently working on on our [development board](https://board.iglu.sh/public-project/n1rm5a4dopmom29na97mwv2u)
+
 ## Table of Content
 - [What is Iglu](#what-is-iglu)
 - [Features](#features)
