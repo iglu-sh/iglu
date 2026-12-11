@@ -1,7 +1,22 @@
 import { writeFileSync } from "node:fs";
-import { load_config } from "../lib/load_config";
+import { configuration } from "../lib/startup_modules/modules/configuration.module";
+import { environment } from "../lib/startup_modules/modules/environment.module";
 
-const config = await load_config("./config.toml");
+const current_environment = await environment.start({
+    signal: new AbortController().signal,
+    get: <T>(_module_name: string): T => {
+        // Environment does not rely on any other module's output
+        return undefined as T;
+    },
+});
+
+const config = await configuration.start({
+    signal: new AbortController().signal,
+    get: <T>(_module_name: string): T => {
+        // Environment does not rely on any other module's output
+        return current_environment as T;
+    },
+});
 
 const file_content = `
 DB_HOST=${config.database.host}

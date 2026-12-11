@@ -79,7 +79,8 @@ for (const FILE of ALL_FILES) {
             path_to_register.request = {
                 ...path_to_register.request,
                 headers: path_to_register.request.headers
-                    ? path_to_register.request.headers.extend(
+                    ? // @ts-expect-error This function does exist but for some reason tsc is freaking out about it
+                      path_to_register.request.headers.extend(
                           openapi_authentication_extra_meta.headers.shape,
                       )
                     : openapi_authentication_extra_meta.headers,

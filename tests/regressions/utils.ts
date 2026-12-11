@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 /**
  * Helpers for the regression tests in tests/regressions.
  * These tests document the bugs listed in BUGS.md and are expected to FAIL until the bugs are fixed.

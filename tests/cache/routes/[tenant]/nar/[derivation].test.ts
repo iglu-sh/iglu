@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import * as fs from "node:fs";
 import { get } from "@/cache/routes/[tenant]/nar/[derivation]";
-import type { derivation as derivation_type } from "@/db_types";
+import type { derivation as derivation_type } from "@/shared";
 import { Derivation_tenant_link, Derivations, Requests } from "@/shared/db";
 import { createMockRequest } from "@/shared/utils/expressUnitTests/createMockRequest";
 import { error_response_schema } from "@/shared/utils/zod/zod_rest_schemas";

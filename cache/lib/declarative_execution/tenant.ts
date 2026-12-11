@@ -40,10 +40,10 @@ export async function tenant_execution(
 
     // Next, we create all new tenants
     for (const new_tenant of planned_tenants.new) {
-        const tenant_already_exists = await tenant_dao.getByName(new_tenant.name);
+        const tenant_already_exists = await tenant_dao.getByName(new_tenant.mapped_from);
         if (tenant_already_exists.length > 0) {
             Logger.warn(
-                `WARNING: Tried creating a tenant with the name "${new_tenant.name}" but it already exists in the database (It is: ${(tenant_already_exists[0] as tenant).managed_by === "configuration" ? "Managed by Configuration (this is a BUG! Please report it)" : "Not managed by a configuration, delete it through the REST API."})`,
+                `WARNING: Tried creating a tenant with the name "${new_tenant.mapped_from}" but it already exists in the database (It is: ${(tenant_already_exists[0] as tenant).managed_by === "configuration" ? "Managed by Configuration (this is a BUG! Please report it)" : "Not managed by a configuration, delete it through the REST API."})`,
             );
             continue;
         }

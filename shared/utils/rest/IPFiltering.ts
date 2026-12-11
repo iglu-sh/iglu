@@ -1,4 +1,4 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import z from "zod";
 import { Access_Rules, Tenants } from "../../db";
 import { Logger } from "../../logger";

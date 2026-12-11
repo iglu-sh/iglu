@@ -219,7 +219,8 @@ export const agents = sqliteTable(
     {
         id: text("id")
             .unique()
-            .$defaultFn(() => Bun.randomUUIDv7()),
+            .$defaultFn(() => Bun.randomUUIDv7())
+            .notNull(),
         tenants_id: text()
             .references(() => tenants.id, {
                 onDelete: "cascade",

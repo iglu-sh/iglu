@@ -121,6 +121,10 @@ export default class Logger {
             return;
         }
 
+        if (!Logger.logLevelMap[level] || !Logger.logLevelColorMap[level]) {
+            throw new Error("panic(Logger): Invalid use of Logger.log (no such log level)");
+        }
+
         // Fetches stack information about the line the log was called on
         const call_stack = new Error().stack?.split("\n") ?? [];
         let calling_function: string | undefined = call_stack[3]?.trim();
@@ -201,6 +205,12 @@ export default class Logger {
         if (Logger.jsonLogging) {
             Logger.log("DEBUG", `${method} ${endpoint}`);
         } else {
+            if (!Logger.verbColorMap[method]) {
+                throw new Error(
+                    "panic(Logger): Invalid use of Logger.logRequest (no such log method)",
+                );
+            }
+
             console.log(
                 Logger.customChalk.grey(`${new Date().toISOString()}`),
                 `${Logger.verbColorMap[method](method)} `,
@@ -213,10 +223,20 @@ export default class Logger {
         if (Logger.jsonLogging) {
             Logger.log("DEBUG", `${Logger.prefixText} ${method} ${endpoint} - ${statusCode}`);
         } else {
+            if (!Logger.verbColorMap[method]) {
+                throw new Error(
+                    "panic(Logger): Invalid use of Logger.logRequest (no such log method)",
+                );
+            }
             const statusCodeGroup = Math.floor(statusCode / 100);
             const statusCodeColor = Logger.statusCodeColorMap[`${statusCodeGroup}xx`]
                 ? Logger.statusCodeColorMap[`${statusCodeGroup}xx`]
                 : Logger.statusCodeColorMap.default;
+            if (!statusCodeColor) {
+                throw new Error(
+                    `panic(Logger): Invalid use of logResponse (no such Status Code Color)`,
+                );
+            }
             console.log(
                 Logger.customChalk.grey(`${Logger.prefix} ${new Date().toISOString()}`),
                 statusCodeColor(statusCode),

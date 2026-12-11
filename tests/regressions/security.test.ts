@@ -1,3 +1,5 @@
+//@ts-nocheck
+
 /**
  * Regression tests for authentication / authorization issues (see BUGS.md #4, #5, #8, #18, #19, #21, #30)
  * These are expected to FAIL until the corresponding bug is fixed.
