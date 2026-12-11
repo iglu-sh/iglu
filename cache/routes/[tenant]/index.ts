@@ -48,13 +48,17 @@ export const get = [
             tenant_list[0].preferred_compression_method,
         );
         html_text = html_text.replaceAll("iglu_{{PRIORITY}}", tenant_list[0].priority.toString());
+
+        const url = Configuration.getConfig().server.hostname ?? "";
+        const hostnameWithPort = url.split("/")[2] ?? "";
+        const hostname = hostnameWithPort.split(":")[0] ?? "";
         html_text = html_text.replaceAll(
             "iglu_{{PUBLIC_KEYS}}",
             all_public_signing_keys.length === 0
                 ? "No Signing Keys Configured!"
                 : all_public_signing_keys
-                      .map((key) => {
-                          return `${tenant_list[0]?.name}:${key.key}`;
+                      .map((key, index) => {
+                          return `"${hostname}-${index + 1}:${key.key}"`;
                       })
                       .join("\n"),
         );
@@ -65,8 +69,8 @@ export const get = [
         html_text = html_text.replaceAll(
             "iglu_{{PUBLIC_KEYS_UNFORMATTED}}",
             all_public_signing_keys
-                .map((key) => {
-                    return `"${tenant_list[0]?.name}:${key.key}"`;
+                .map((key, index) => {
+                    return `"${hostname}-${index + 1}:${key.key}"`;
                 })
                 .join("\n"),
         );
