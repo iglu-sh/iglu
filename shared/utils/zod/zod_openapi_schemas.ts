@@ -1,5 +1,6 @@
 import { ZodObject, z } from "zod";
 import { error_response_schema } from "./zod_rest_schemas";
+
 export const zod_openapi_definition = z.object({
     meta: z.object({
         path: z.string(),
@@ -9,7 +10,7 @@ export const zod_openapi_definition = z.object({
     }),
     routes: z.array(
         z.object({
-            method: z.enum(["get", "post", "patch", "put", "delete", "ws"]),
+            method: z.enum(["get", "post", "patch", "put", "delete"]),
             description: z.string(),
             summary: z.string(),
             request: z
@@ -24,8 +25,14 @@ export const zod_openapi_definition = z.object({
                             message: "Expected a Zod object schema",
                         })
                         .optional(),
-                    body: z.unknown().optional(),
-                    query: z.unknown().optional(),
+                    body: z
+                        .object({
+                            content: z.object(),
+                            required: z.boolean().optional(),
+                            description: z.string().optional(),
+                        })
+                        .optional(),
+                    query: z.any().optional(),
                 })
                 .optional(),
             responses: z.record(
@@ -35,7 +42,7 @@ export const zod_openapi_definition = z.object({
                     content: z.record(
                         z.string(),
                         z.object({
-                            schema: z.unknown(),
+                            schema: z.any(),
                         }),
                     ),
                 }),

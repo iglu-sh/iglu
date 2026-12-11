@@ -14,6 +14,8 @@ const upload_id = await new Uploads().insert({
     signed_by: api_key,
     md5: "none",
     compression: "xz",
+    timeout: 0,
+    s3_id: null,
 });
 
 test("Expect a POST request that is authenticated and referring to an existing tenant to work", async () => {

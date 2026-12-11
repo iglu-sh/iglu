@@ -60,7 +60,7 @@ export const get = [
         );
         html_text = html_text.replaceAll(
             "iglu_{{CACHE_DOMAIN}}",
-            Configuration.getConfig().server.hostname,
+            Configuration.getConfig().server.hostname ?? "",
         );
         html_text = html_text.replaceAll(
             "iglu_{{PUBLIC_KEYS_UNFORMATTED}}",

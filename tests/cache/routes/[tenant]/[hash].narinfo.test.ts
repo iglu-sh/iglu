@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import * as fs from "node:fs";
 import { get } from "@/cache/routes/[tenant]/[hash].narinfo";
-import type { derivation as derivation_type } from "@/db_types";
+import type { derivation as derivation_type } from "@/shared";
 import { Derivation_tenant_link, Derivations, Requests, Tenants } from "@/shared/db";
 import { createMockRequest } from "@/shared/utils/expressUnitTests/createMockRequest";
 import parseNarInfoIntoJSON from "@/shared/utils/nix/parseNarInfoIntoJSON";

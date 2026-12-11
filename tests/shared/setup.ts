@@ -29,29 +29,40 @@ new Configuration({
     server: {
         hostname: "https://iglu.example.com",
         hashing_secret: "something_secure",
-        hashing_secret_file: "some_path",
-        trusted_proxies: [],
-        use_reverse_proxy: false,
+        interface: "0.0.0.0",
+        port: 80,
         enable_rest: true,
         enable_info: true,
-        port: 8080,
+        enable_deployments: true,
+        use_reverse_proxy: true,
+        trusted_proxies: ["1.2.3.4/32"],
         encryption: {
-            secret_file: "secret.key",
-            secret: "",
+            secret: "NaPGjYm1acs6B1dLBURbIa6H4HZffZB1XneHpizBYCKgsKbsMgXMBmS/zt/lQ8HB",
+        },
+        observability: {
+            skywalking: {
+                enabled: false,
+                service_instance: "iglu-cache-1",
+                service_name: "iglu-cache",
+                secure: false,
+                collector_address: "",
+                authorization: "",
+            },
         },
     },
     storage: {
         storage_type: "fs",
         binary_storage_directory: "/tmp/iglu",
     },
-    tenants: {
-        create_tenants_from_config: false,
-        definitions: [],
+    config: {
+        reconcile: {
+            mode: "off",
+        },
     },
-    deployments: {
-        create_deployments_from_config: false,
-        enable_deployments: true,
-        definitions: [],
-    },
+    tenants: {},
+    api_keys: {},
+    public_keys: {},
+    deployment_keys: {},
+    keypairs: {},
 });
 await setupDatabase("SQLite");

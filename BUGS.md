@@ -59,10 +59,10 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
 
 ## 🟠 Medium severity
 
-- [ ] **9. `nix-cache-info` sends `Priority 1` without a colon** ✅
+- [X] **9. `nix-cache-info` sends `Priority 1` without a colon** ✅
   - **Where:** `cache/routes/[tenant]/nix-cache-info.ts:84`. Nix ignores the line, so the tenant priority never takes effect.
 
-- [ ] **10. Narinfo is served as `text/html`** ✅
+- [X] **10. Narinfo is served as `text/html`** ✅
   - **Where:** `cache/routes/[tenant]/[hash].narinfo.ts:182`: `"x-nix-narinfo"` → `"text/x-nix-narinfo"`.
 
 - [X] **11. SQLite never enables foreign keys → no cascades run** ✅
@@ -70,28 +70,28 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
   - **Evidence:** the dev DB already has 13 links pointing at deleted signing keys. Deleting tenants or keys leaves orphan rows.
   - **Fix:** run `PRAGMA foreign_keys = ON` on connect (+ a one-off orphan cleanup migration).
 
-- [ ] **12. Relative `database_file_location` is missing a path separator** ✅
+- [X] **12. Relative `database_file_location` is missing a path separator** ✅
   - **Where:** `shared/utils/cache/Configuration.ts:88`. `IGLU_CWD + "out.sqlite"` → `/home/berg/iglu/cacheout.sqlite`.
   - **Fix:** `path.join(process.env.IGLU_CWD, db_file_location)`.
 
-- [ ] **13. Malformed JSON bodies leak an HTML stack trace with absolute paths** ✅
+- [X] **13. Malformed JSON bodies leak an HTML stack trace with absolute paths** ✅
   - **Where:** `cache/index.ts`: no Express error handler.
   - **Repro:** `POST /api/v1/cache/default/narinfo` with body `[1,2`.
   - **Fix:** add a final `(err, req, res, next)` handler returning `MakeRestResponse(400/500, …)` JSON.
 
-- [ ] **14. Tenant create/PATCH accepts nonsense values** ✅
+- [X] **14. Tenant create/PATCH accepts nonsense values** ✅
   - **Where:** `cache/routes/api/v1/iglu/rest/tenants/index.ts`, `tenants/[tenant]/index.ts`, `tenant_schema` in `shared/utils/zod/zod_db_schemas.ts`
   - **Accepted:** empty names, names with `/` (both unreachable and undeletable over REST), reserved names like `api`, `preferred_compression_method: "bogus"`, negative `ttl`/`priority`, arbitrary `permission`.
   - **Fix:** a dedicated REST schema with `name: /^[a-z0-9][a-z0-9-_]*$/`, a reserved-name list, `enum(["xz","zstd"])`, `ttl > 0`, `priority >= 0`.
 
-- [ ] **15. Filesystem storage: re-pushing an already stored path always fails with 500** 🔍
+- [X] **15. Filesystem storage: re-pushing an already stored path always fails with 500** 🔍
   - **Where:** `shared/files/FilesystemProvider.ts` `combine()`: when the existing file's hash matches, the parts are deleted but there's no `return`, so the loop below throws "Part file … does not exist". Affects pushing the same path to a second tenant.
 
-- [ ] **16. Filesystem storage: path traversal through client-controlled names** 🔍
+- [X] **16. Filesystem storage: path traversal through client-controlled names** 🔍
   - **Where:** `complete.ts:82` (`cStoreHash`/`cStoreSuffix` → file name), `api/v1/iglu/upload/[tenant]/[uid].ts` (`partNumber` → file name)
   - **Fix:** validate the store hash (`^[0-9a-df-np-sv-z]{32}$`), the suffix (no `/`, nix name charset), and `partNumber` as a positive integer.
 
-- [ ] **17. Filesystem storage: upload `PUT` endpoint has no authentication; `store()` isn't awaited** 🔍
+- [X] **17. Filesystem storage: upload `PUT` endpoint has no authentication; `store()` isn't awaited** 🔍
   - **Where:** `api/v1/iglu/upload/[tenant]/[uid].ts`, `FilesystemProvider.store()` (write stream never closed/awaited, errors are lost, responds before the data is flushed). The upload's tenant isn't checked against the URL either.
 
 - [ ] **18. Deployment key `expires_at` is never enforced** 🔍
@@ -115,7 +115,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
   - Derivation insert, `combine()`, link insert, request insert and upload delete run as separate statements. A failure in between (e.g. link insert after a successful derivation + combine) leaves half-written state behind.
   - **Fix:** run the DB writes in one transaction (the DAOs already accept an executor) and clean up the stored file on rollback.
 
-- [ ] **44. `X-Forwarded-For` lists are not split (#5 fix incomplete)** 🔍
+- [X] **44. `X-Forwarded-For` lists are not split (#5 fix incomplete)** 🔍
   - **Where:** `shared/utils/rest/IPFiltering.ts:61-63`
   - In reverse-proxy mode the whole header value is used as the client IP. A proxy that appends (`client, proxy1`) or a client that sends its own XFF produces a value `convert_IP_to_number` can't parse → every such request gets a 403.
   - **Fix:** split on `,`, trim, and take the right-most hop that isn't a trusted proxy.
@@ -221,7 +221,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - **Where:** `nix/modules/services/iglu-cache.nix` (lines 29-34, 130, 146, 223-316, 371), `nix/tests/iglu-cache.nix`
   - The module still writes `server.hashing_secret_file`, `server.encryption.secret_file`, `tenants.definitions`/`create_tenants_from_config` and `deployments`, and doesn't set the new `IGLU_*_SECRET(_FILE)` env vars. `hashing.module.ts:27` / `encryption.module.ts:28` throw, and the tenants/`api_keys` layout fails validation. Every `services.iglu-cache.enable = true` host fails on start.
 
-- [ ] **36. `Filesystem.clean()` unlinks non-UUID entries without a directory check or `continue`** 🔍
+- [X] **36. `Filesystem.clean()` unlinks non-UUID entries without a directory check or `continue`** 🔍
   - **Where:** `shared/files/FilesystemProvider.ts:223-226`
   - A directory like `lost+found` (dedicated volume) throws EISDIR → non-optional `filesystem_cleanup.module` fails → exit. Without `continue`, Postgres also passes the non-UUID name to the uuid-typed `getAllForDerivation` query (`schema_pg.ts:101`).
   - **Fix:** check `isDirectory` before unlinking and `continue` after handling a non-UUID entry.
