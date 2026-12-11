@@ -160,7 +160,7 @@ const config: Config = {
                     items: [
                         {
                             label: "Tutorial",
-                            to: "/docs/cache/getting-started",
+                            to: "/docs/cache/getting-started/",
                         },
                     ],
                 },

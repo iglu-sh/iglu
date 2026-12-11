@@ -21,7 +21,7 @@ const FeatureList: FeatureItem[] = [
             </>
         ),
         buttonTitle: "Setup Cache",
-        buttonDestination: "docs/cache/getting-started",
+        buttonDestination: "docs/cache/getting-started/",
     },
     {
         title: "Builder",
@@ -32,7 +32,7 @@ const FeatureList: FeatureItem[] = [
             </>
         ),
         buttonTitle: "Setup Builder",
-        buttonDestination: "docs/builder/getting-started",
+        buttonDestination: "docs/builder/getting-started/",
     },
 ];
 
