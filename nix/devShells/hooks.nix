@@ -20,7 +20,11 @@
   docusaurus = {
     enable = true;
     name = "docusaurus";
-    entry = "bun run docs::build";
+    entry = "${pkgs.writeShellScript "docusaurus" ''
+      bun i
+      bun run docs::build
+      rm -rf docs/build
+    ''}";
     language = "system";
     pass_filenames = false;
     files = "^docs/";
@@ -42,6 +46,19 @@
       configPath = "./biome.json";
       write = true;
     };
+  };
+
+  tsc = {
+    enable = true;
+    name = "typtescript type check";
+    extraPackages = [ pkgs.bun ];
+    entry = "${pkgs.writeShellScript "tsc" ''
+      bun i
+      bun tsc --noEmit
+    ''}";
+    language = "unsupported";
+    files = "\\.ts$";
+    pass_filenames = false;
   };
 
   shared-unit-tests = {
