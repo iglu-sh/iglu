@@ -53,8 +53,11 @@ export const get = [
             all_public_signing_keys.length === 0
                 ? "No Signing Keys Configured!"
                 : all_public_signing_keys
-                      .map((key) => {
-                          return `${tenant_list[0]?.name}:${key.key}`;
+                      .map((key, index) => {
+                          const hostname = (Configuration.getConfig().server.hostname ?? "")
+                              .split("/")[2]
+                              .split(":")[0];
+                          return `"${hostname}-${index + 1}:${key.key}"`;
                       })
                       .join("\n"),
         );
@@ -65,8 +68,11 @@ export const get = [
         html_text = html_text.replaceAll(
             "iglu_{{PUBLIC_KEYS_UNFORMATTED}}",
             all_public_signing_keys
-                .map((key) => {
-                    return `"${tenant_list[0]?.name}:${key.key}"`;
+                .map((key, index) => {
+                    const hostname = (Configuration.getConfig().server.hostname ?? "")
+                        .split("/")[2]
+                        .split(":")[0];
+                    return `"${hostname}-${index + 1}:${key.key}"`;
                 })
                 .join("\n"),
         );
