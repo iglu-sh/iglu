@@ -231,7 +231,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - `tenant_is_referenced = true` runs for every keypair, not only `keypair.tenant === tenant_name`. A server-signing tenant with no keypair passes if another tenant has one; two tenants with their own keypairs can trigger a false "multiple Server-Side Keypairs" error.
   - **Fix:** set the flag only inside `if (keypair.tenant === tenant_name)`.
 
-- [ ] **38. Deployment-key hash comparison is inverted** 🔍
+- [X] **38. Deployment-key hash comparison is inverted** 🔍
   - **Where:** `cache/lib/startup_modules/modules/declarative-deployment-key.module.ts:157-159`
   - `hash_of_key === latest_version_value[0].hash` should be `!==`. Unchanged keys are rewritten on every boot (`created_at: Date.now()`), and a rotated key (only `plaintext_key` / `in_file` contents changed) is never updated, so the old key keeps working.
 
