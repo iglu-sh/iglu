@@ -240,7 +240,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - Line 108 pushes the old keypair into `return_object.deleted`, then line 154 replaces the array with `deleted_keypairs`. The old keypair, its signing key and its `IGLU_SERVERSIDE_SIGNING_KEY` API key stay attached to the old tenant and drop out of the version state.
   - **Fix:** `return_object.deleted.push(...deleted_keypairs)`.
 
-- [ ] **40. `tenant_schema` now requires `managed_by`, and REST routes validate bodies with it** 🔍
+- [X] **40. `tenant_schema` now requires `managed_by`, and REST routes validate bodies with it** 🔍
   - **Where:** `shared/utils/zod/zod_db_schemas.ts:14`; `cache/routes/api/v1/iglu/rest/tenants/index.ts:126`, `:166`; `tenants/[tenant]/index.ts:173`, `:202`
   - Existing clients that don't send `managed_by` (it isn't in `openapi/schema.openapi.json`) now get 422. Clients that do send it control it: they can relabel a config-managed tenant as `other` (so the reconciler skips deleting it) or create REST tenants labelled `configuration`.
   - **Fix:** validate request bodies with a schema that omits `managed_by` and set it on the server, as the access_rules routes already do (`managed_by: "other"`).
