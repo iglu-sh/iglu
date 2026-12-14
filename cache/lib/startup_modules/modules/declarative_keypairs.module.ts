@@ -151,7 +151,7 @@ export const declarative_keypairs_module: StartupModule<
             return false;
         });
 
-        return_object.deleted = deleted_keypairs;
+        return_object.deleted.push(...deleted_keypairs);
 
         return return_object;
     },
