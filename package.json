@@ -27,6 +27,7 @@
         "lint": "bunx biome lint",
         "check": "bunx biome check --write",
         "cache::dev": "cd cache && bun dev",
+        "cache::dev::wait": "cd cache && bun dev::wait",
         "cache::db::generate::sqlite": "cd cache && bun db::generate::sqlite",
         "cache::db::generate::sqlite::schema_image": "cd shared && bunx @liam-hq/cli erd build --format drizzle --input db/schema_sqlite.ts && bunx serve dist/",
         "cache::db::generate::postgres": "cd cache && bun db::generate::postgres",

@@ -231,7 +231,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - `tenant_is_referenced = true` runs for every keypair, not only `keypair.tenant === tenant_name`. A server-signing tenant with no keypair passes if another tenant has one; two tenants with their own keypairs can trigger a false "multiple Server-Side Keypairs" error.
   - **Fix:** set the flag only inside `if (keypair.tenant === tenant_name)`.
 
-- [ ] **38. Deployment-key hash comparison is inverted** 🔍
+- [X] **38. Deployment-key hash comparison is inverted** 🔍
   - **Where:** `cache/lib/startup_modules/modules/declarative-deployment-key.module.ts:157-159`
   - `hash_of_key === latest_version_value[0].hash` should be `!==`. Unchanged keys are rewritten on every boot (`created_at: Date.now()`), and a rotated key (only `plaintext_key` / `in_file` contents changed) is never updated, so the old key keeps working.
 
@@ -240,7 +240,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - Line 108 pushes the old keypair into `return_object.deleted`, then line 154 replaces the array with `deleted_keypairs`. The old keypair, its signing key and its `IGLU_SERVERSIDE_SIGNING_KEY` API key stay attached to the old tenant and drop out of the version state.
   - **Fix:** `return_object.deleted.push(...deleted_keypairs)`.
 
-- [ ] **40. `tenant_schema` now requires `managed_by`, and REST routes validate bodies with it** 🔍
+- [X] **40. `tenant_schema` now requires `managed_by`, and REST routes validate bodies with it** 🔍
   - **Where:** `shared/utils/zod/zod_db_schemas.ts:14`; `cache/routes/api/v1/iglu/rest/tenants/index.ts:126`, `:166`; `tenants/[tenant]/index.ts:173`, `:202`
   - Existing clients that don't send `managed_by` (it isn't in `openapi/schema.openapi.json`) now get 422. Clients that do send it control it: they can relabel a config-managed tenant as `other` (so the reconciler skips deleting it) or create REST tenants labelled `configuration`.
   - **Fix:** validate request bodies with a schema that omits `managed_by` and set it on the server, as the access_rules routes already do (`managed_by: "other"`).

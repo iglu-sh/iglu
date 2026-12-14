@@ -28,5 +28,6 @@
             "@/routes/*": ["./cache/routes/*"],
             "@/cache": ["./cache"]
         }
-    }
+    },
+    "exclude": ["docs/build"]
 }
