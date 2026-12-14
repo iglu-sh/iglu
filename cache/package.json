@@ -20,7 +20,8 @@
         "pg": "^8.21.0"
     },
     "scripts": {
-        "dev": "bun run index.ts",
+        "dev": "bun run --inspect=localhost:4000 index.ts",
+        "dev::wait": "bun run --inspect-wait=localhost:4000 index.ts",
         "db::generate::sqlite": "bun ./drizzle/migrator_pre.ts && bunx drizzle-kit generate --config=drizzle/sqlite.ts && rm .env",
         "db::generate::postgres": "bun ./drizzle/migrator_pre.ts && bunx drizzle-kit generate --config=drizzle/postgres.ts && rm .env",
         "prod": "bun run index.ts"

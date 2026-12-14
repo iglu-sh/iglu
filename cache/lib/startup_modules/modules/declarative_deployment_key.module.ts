@@ -156,7 +156,7 @@ export const declarative_deployment_key_module: StartupModule<
                 config_value.in_file !== latest_version_value[0].in_file ||
                 (key !== null &&
                     hash_of_key !== null &&
-                    hash_of_key === latest_version_value[0].hash) ||
+                    hash_of_key !== latest_version_value[0].hash) ||
                 config_value.type !== latest_version_value[0].type ||
                 config_value.name !== latest_version_value[0].name
             ) {

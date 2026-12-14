@@ -201,6 +201,9 @@ export const patch = [
         try {
             const updated_tenant = await new Tenants().update({
                 ...body_parsed.data,
+
+                // We do not allow updating of the managed_by fields as to not drop configuration managed tenants on restart
+                managed_by: tenant_list[0].managed_by,
                 uri: `${Configuration.getConfig().server.hostname}/${body_parsed.data.name}`,
                 id: tenant_list[0].id,
             });
