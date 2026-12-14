@@ -37,7 +37,8 @@ export const openapi: openapi_definiton = {
             request: {
                 headers: expected_header_schema,
                 body: {
-                    description: "The new tenant",
+                    description:
+                        "The new tenant. In this case both 'id' and 'managed_by' fields are ignored and only here for schema reasons.",
                     content: {
                         "application/json": {
                             schema: tenant_schema,
@@ -165,6 +166,7 @@ export const post = [
         try {
             const tenant = await new Tenants().insert({
                 ...body.data,
+                managed_by: "other",
                 uri: `${Configuration.getConfig().server.hostname}/${body.data.name}`,
                 id: "n/a",
             });
