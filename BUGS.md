@@ -120,7 +120,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
   - In reverse-proxy mode the whole header value is used as the client IP. A proxy that appends (`client, proxy1`) or a client that sends its own XFF produces a value `convert_IP_to_number` can't parse → every such request gets a 403.
   - **Fix:** split on `,`, trim, and take the right-most hop that isn't a trusted proxy.
 
-- [ ] **45. Hashing secret read from a file isn't trimmed** 🔍
+- [X] **45. Hashing secret read from a file isn't trimmed** 🔍
   - **Where:** `cache/lib/startup_modules/modules/hashing.module.ts` (`await file.text()`)
   - A secret file with a trailing newline (most editors / `echo` add one) gives different hashes than the same value set via `IGLU_HASHING_SECRET`, so switching between the two invalidates every API key.
   - **Fix:** `.trim()` the file contents (and check `encryption.module.ts` for the same pattern).
