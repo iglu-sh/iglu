@@ -53,7 +53,9 @@ export const hashing: StartupModule<string> = {
         if (environment.IGLU_HASHING_SECRET_FILE) {
             const file = Bun.file(resolve(environment.IGLU_HASHING_SECRET_FILE));
             if (await file.exists()) {
-                hashing_secret = await file.text();
+                hashing_secret = await file.text().then((res) => {
+                    return res.trim();
+                });
             } else {
                 const new_key = randomBytes(48);
                 await file.write(new_key.toBase64());

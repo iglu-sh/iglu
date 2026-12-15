@@ -54,7 +54,9 @@ export const encryption_module: StartupModule<string> = {
         if (environment.IGLU_ENCRYPTION_SECRET_FILE) {
             const file = Bun.file(resolve(environment.IGLU_ENCRYPTION_SECRET_FILE));
             if (await file.exists()) {
-                encryption_secret = await file.text();
+                encryption_secret = await file.text().then((res) => {
+                    return res.trim();
+                });
             } else {
                 const new_key = randomBytes(32);
                 await file.write(new_key.toBase64());
