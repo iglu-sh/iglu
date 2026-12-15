@@ -235,7 +235,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - **Where:** `cache/lib/startup_modules/modules/declarative-deployment-key.module.ts:157-159`
   - `hash_of_key === latest_version_value[0].hash` should be `!==`. Unchanged keys are rewritten on every boot (`created_at: Date.now()`), and a rotated key (only `plaintext_key` / `in_file` contents changed) is never updated, so the old key keeps working.
 
-- [ ] **39. Keypair moved to another tenant: the old keypair is never deleted** 🔍
+- [X] **39. Keypair moved to another tenant: the old keypair is never deleted** 🔍
   - **Where:** `cache/lib/startup_modules/modules/declarative-keypairs.module.ts:108`, `:154`
   - Line 108 pushes the old keypair into `return_object.deleted`, then line 154 replaces the array with `deleted_keypairs`. The old keypair, its signing key and its `IGLU_SERVERSIDE_SIGNING_KEY` API key stay attached to the old tenant and drop out of the version state.
   - **Fix:** `return_object.deleted.push(...deleted_keypairs)`.
