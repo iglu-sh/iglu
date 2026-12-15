@@ -1,15 +1,15 @@
 import { expect, test } from "bun:test";
-import { get } from "@/cache/routes/api/v1/deploy/deployment/[deployment_id]";
 import {
     Agents,
     Agents_deployments_links,
     Deployment_keys,
     Deployments,
     Tenants,
-} from "@/shared/db";
-import { deploy_info_schema, hashApiKey } from "@/shared/utils";
-import { createMockRequest } from "@/shared/utils/expressUnitTests/createMockRequest";
-import { error_response_schema } from "@/shared/utils/zod/zod_rest_schemas";
+} from "@iglu-sh/shared/db";
+import { deploy_info_schema, hashApiKey } from "@iglu-sh/shared/utils";
+import { createMockRequest } from "@iglu-sh/shared/utils/expressUnitTests/createMockRequest";
+import { error_response_schema } from "@iglu-sh/shared/utils/zod/zod_rest_schemas";
+import { get } from "@/cache/routes/api/v1/deploy/deployment/[deployment_id]";
 import { run_endpoint } from "@/tests/cache/utils/runEndpoint";
 import { setupTenantStructure } from "@/tests/cache/utils/setupTenantStructure";
 

@@ -2,6 +2,7 @@ import type { openapi_definiton } from "@iglu-sh/shared";
 import { Agents, Deployment_keys, Signing_Keys } from "@iglu-sh/shared/db";
 import { Logger } from "@iglu-sh/shared/logger";
 import { FilterFeaturesWebSocket, hashApiKey, MakeRestResponse } from "@iglu-sh/shared/utils";
+import verify_deployment_key_expiry from "@iglu-sh/shared/utils/cache/verify_deployment_key_expiry";
 import type { Request } from "express";
 import z from "zod";
 import { AgentWebSocketManager } from "../lib/WebSocketManager";
@@ -97,6 +98,19 @@ export const ws = [
         const deployment_key = await new Deployment_keys().getByHash(hashApiKey(auth_token));
         if (deployment_key === null || deployment_key.type !== "agent") {
             Logger.debug(`Invalid connection to /ws: Token not found in database`);
+            return socket.close(
+                1003,
+                JSON.stringify(
+                    MakeRestResponse(401, "Authorization failed", true, {
+                        error_description:
+                            "Your request is invalid due to: Your auth token is invalid or does not exist",
+                    }),
+                ),
+            );
+        }
+
+        if (!verify_deployment_key_expiry(deployment_key)) {
+            Logger.debug(`Invalid connection to /ws: Deployment key is expired`);
             return socket.close(
                 1003,
                 JSON.stringify(

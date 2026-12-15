@@ -1,12 +1,12 @@
 import { expect, test } from "bun:test";
+import { Agents } from "@iglu-sh/shared/db";
+import { Deployment_keys } from "@iglu-sh/shared/db/DAO/deployment_keys";
+import { hashApiKey } from "@iglu-sh/shared/utils/crypto/api_key_generation";
+import { createMockRequest } from "@iglu-sh/shared/utils/expressUnitTests/createMockRequest";
+import { deploy_activate_response } from "@iglu-sh/shared/utils/zod/zod_cachix_schemas";
+import { error_response_schema } from "@iglu-sh/shared/utils/zod/zod_rest_schemas";
 import { AgentWebSocketManager } from "@/cache/lib/WebSocketManager";
 import { post } from "@/cache/routes/api/v2/deploy/activate";
-import { Agents } from "@/shared/db";
-import { Deployment_keys } from "@/shared/db/DAO/deployment_keys";
-import { hashApiKey } from "@/shared/utils/crypto/api_key_generation";
-import { createMockRequest } from "@/shared/utils/expressUnitTests/createMockRequest";
-import { deploy_activate_response } from "@/shared/utils/zod/zod_cachix_schemas";
-import { error_response_schema } from "@/shared/utils/zod/zod_rest_schemas";
 import { run_endpoint } from "@/tests/cache/utils/runEndpoint";
 import { setupTenantStructure } from "@/tests/cache/utils/setupTenantStructure";
 
@@ -16,7 +16,7 @@ await new Deployment_keys().insert({
     tenants_id: tenant_to_use,
     type: "activate",
     hash: hashApiKey(auth_token),
-    expires_at: 10,
+    expires_at: -1,
     created_at: 11,
     name: "test deployment",
     managed_by: "other",

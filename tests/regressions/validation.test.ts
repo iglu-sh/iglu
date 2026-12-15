@@ -3,11 +3,11 @@
  * These are expected to FAIL until the corresponding bug is fixed.
  * */
 import { describe, expect, test } from "bun:test";
+import { createMockRequest } from "@iglu-sh/shared/utils/expressUnitTests/createMockRequest";
+import { cidr_to_range } from "@iglu-sh/shared/utils/ip";
 import { post as access_rule_post } from "@/cache/routes/api/v1/iglu/rest/tenants/[tenant]/access_rules/index";
 import { patch as tenant_patch } from "@/cache/routes/api/v1/iglu/rest/tenants/[tenant]/index";
 import { post as tenant_post } from "@/cache/routes/api/v1/iglu/rest/tenants/index";
-import { createMockRequest } from "@/shared/utils/expressUnitTests/createMockRequest";
-import { cidr_to_range } from "@/shared/utils/ip";
 import { run_endpoint } from "@/tests/cache/utils/runEndpoint";
 import { headers, makeApiKey, makeTenant } from "./utils";
 

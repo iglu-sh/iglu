@@ -2,6 +2,7 @@ import type { openapi_definiton } from "@iglu-sh/shared";
 import { Agents_deployments_links, Deployment_keys } from "@iglu-sh/shared/db";
 import { Logger } from "@iglu-sh/shared/logger";
 import { FilterFeaturesWebSocket, hashApiKey, MakeRestResponse } from "@iglu-sh/shared/utils";
+import verify_deployment_key_expiry from "@iglu-sh/shared/utils/cache/verify_deployment_key_expiry";
 import type { Request } from "express";
 import z from "zod";
 import { AgentWebSocketManager } from "../lib/WebSocketManager";
@@ -88,7 +89,7 @@ export const ws = [
 
         const key_in_database = await new Deployment_keys().getByHash(hashApiKey(key));
 
-        if (key_in_database === null) {
+        if (key_in_database === null || !verify_deployment_key_expiry(key_in_database)) {
             return socket.close(
                 1003,
                 JSON.stringify(

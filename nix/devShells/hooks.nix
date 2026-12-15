@@ -50,7 +50,7 @@
 
   tsc = {
     enable = true;
-    name = "typtescript type check";
+    name = "typescript type check";
     extraPackages = [ pkgs.bun ];
     entry = "${pkgs.writeShellScript "tsc" ''
       bun i
