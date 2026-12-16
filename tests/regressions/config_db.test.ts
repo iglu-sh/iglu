@@ -8,8 +8,8 @@
 import type { Database } from "bun:sqlite";
 import { describe, expect, test } from "bun:test";
 import * as fs from "node:fs";
-import SQLiteConnector from "@/shared/db/Connectors/SQLite";
-import { Configuration } from "@/shared/utils/cache/Configuration";
+import SQLiteConnector from "@iglu-sh/shared/db/Connectors/SQLite";
+import { Configuration } from "@iglu-sh/shared/utils/cache/Configuration";
 
 describe("BUGS.md #11: SQLite foreign keys", () => {
     test("connections created by SQLiteConnector enforce foreign keys", () => {

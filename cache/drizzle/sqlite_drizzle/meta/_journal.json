@@ -29,6 +29,13 @@
             "when": 1793439151158,
             "tag": "0003_abandoned_roughhouse",
             "breakpoints": true
+        },
+        {
+            "idx": 4,
+            "version": "6",
+            "when": 1797351273377,
+            "tag": "0004_fast_madelyne_pryor",
+            "breakpoints": true
         }
     ]
 }

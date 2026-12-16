@@ -5,7 +5,6 @@
  * These tests document the bugs listed in BUGS.md and are expected to FAIL until the bugs are fixed.
  * */
 import * as fs from "node:fs";
-import type { Request } from "express";
 import {
     Access_Rules,
     Derivation_tenant_link,
@@ -13,11 +12,11 @@ import {
     Requests,
     Signing_Keys,
     Uploads,
-} from "@/shared/db";
-import { Api_keys } from "@/shared/db/DAO/api_key";
-import { Api_keys_tenants_link } from "@/shared/db/DAO/api_key_tenant_link";
-import { Tenants } from "@/shared/db/DAO/tenants";
-import { getFileHash } from "@/shared/files";
+} from "@iglu-sh/shared/db";
+import { Api_keys } from "@iglu-sh/shared/db/DAO/api_key";
+import { Api_keys_tenants_link } from "@iglu-sh/shared/db/DAO/api_key_tenant_link";
+import { Tenants } from "@iglu-sh/shared/db/DAO/tenants";
+import { getFileHash } from "@iglu-sh/shared/files";
 import type {
     api_key,
     derivation,
@@ -25,9 +24,10 @@ import type {
     signing_key,
     tenant,
     upload,
-} from "@/shared/types/schema";
-import { hashApiKey } from "@/shared/utils/crypto/api_key_generation";
-import { cidr_to_range } from "@/shared/utils/ip";
+} from "@iglu-sh/shared/types/schema";
+import { hashApiKey } from "@iglu-sh/shared/utils/crypto/api_key_generation";
+import { cidr_to_range } from "@iglu-sh/shared/utils/ip";
+import type { Request } from "express";
 
 export type ed25519_keypair = {
     public_key: string; // raw 32 byte public key, base64 (the format cachix uploads)

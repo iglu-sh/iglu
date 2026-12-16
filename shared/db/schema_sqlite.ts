@@ -278,7 +278,7 @@ export const deployment_keys = sqliteTable("deployment_keys", {
         .notNull(),
     type: text({ enum: ["agent", "activate"] }).notNull(),
     hash: text().notNull().unique(),
-    expires_at: integer().default(sql`(unixepoch())`).notNull(),
+    expires_at: integer().notNull(),
     created_at: integer().default(sql`(unixepoch())`).notNull(),
     name: text().notNull(),
     managed_by: text({ enum: ["configuration", "other", "server"] })

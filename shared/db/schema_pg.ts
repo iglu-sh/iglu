@@ -302,9 +302,7 @@ export const deployment_keys = pgTable("deployment_keys", {
         .notNull(),
     type: text({ enum: ["agent", "activate"] }).notNull(),
     hash: text().notNull().unique(),
-    expires_at: bigint("expires_at", { mode: "number" })
-        .default(sql`EXTRACT(EPOCH FROM NOW())::BIGINT`)
-        .notNull(),
+    expires_at: bigint("expires_at", { mode: "number" }).notNull(),
     created_at: bigint("created_at", { mode: "number" })
         .default(sql`EXTRACT(EPOCH FROM NOW())::BIGINT`)
         .notNull(),

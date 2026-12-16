@@ -119,7 +119,8 @@ export const declarative_deployment_key_module: StartupModule<
                     hash: hashApiKey(key),
                     name: deployment_key_name,
                     created_at: Date.now(),
-                    expires_at: Date.parse(config_value.expires_at),
+                    expires_at:
+                        config_value.expires_at === "-1" ? -1 : Date.parse(config_value.expires_at),
                     tenants_id: {
                         id: "n/a",
                         github_username: "n/a",
@@ -152,7 +153,8 @@ export const declarative_deployment_key_module: StartupModule<
             // Check if any of the configured values differ
             if (
                 config_value.tenant !== latest_version_value[0].tenant ||
-                Date.parse(config_value.expires_at) !== latest_version_value[0].expires_at ||
+                (config_value.expires_at === "-1" ? -1 : Date.parse(config_value.expires_at)) !==
+                    latest_version_value[0].expires_at ||
                 config_value.in_file !== latest_version_value[0].in_file ||
                 (key !== null &&
                     hash_of_key !== null &&
@@ -163,7 +165,8 @@ export const declarative_deployment_key_module: StartupModule<
                 return_object.modified.push({
                     ...latest_version_value[0],
                     tenant: config_value.tenant,
-                    expires_at: Date.parse(config_value.expires_at),
+                    expires_at:
+                        config_value.expires_at === "-1" ? -1 : Date.parse(config_value.expires_at),
                     in_file: config_value.in_file,
                     hash: hash_of_key ?? latest_version_value[0].hash,
                     type: config_value.type,

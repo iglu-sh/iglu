@@ -94,7 +94,7 @@ Legend: ✅ reproduced live · 🔍 found by code review (not reproduced)
 - [X] **17. Filesystem storage: upload `PUT` endpoint has no authentication; `store()` isn't awaited** 🔍
   - **Where:** `api/v1/iglu/upload/[tenant]/[uid].ts`, `FilesystemProvider.store()` (write stream never closed/awaited, errors are lost, responds before the data is flushed). The upload's tenant isn't checked against the URL either.
 
-- [ ] **18. Deployment key `expires_at` is never enforced** 🔍
+- [X] **18. Deployment key `expires_at` is never enforced** 🔍
   - **Where:** `v1/deploy/deployment/[deployment_id].ts`, `v2/deploy/activate.ts`, `ws.ts`, `ws-deployment.ts`. `grep expires_at` only hits schema/config.
 
 - [ ] **30. API key hashing ignores the configured `hashing_secret`** 🔍
@@ -212,7 +212,7 @@ Found by an automated cloud review on 2026-11-19 (🔍, not reproduced live). #3
   - A tenant created by the old `startup.ts` or through the REST API is logged and `continue`d without being added to `tenants_for_db_version`. Any API key, keypair or deployment key referencing it then throws "Unable to find tenant" → crash loop on upgrade.
   - **Fix:** adopt or link the existing row so it ends up in `tenants_for_db_version`.
 
-- [ ] **34. `expires_at = "-1"` (never expires) is no longer handled** 🔍
+- [X] **34. `expires_at = "-1"` (never expires) is no longer handled** 🔍
   - **Where:** `cache/lib/startup_modules/modules/declarative-deployment-key.module.ts:122`, `:155`, `:166`
   - `Date.parse("-1")` is `NaN`. The old `startup.ts` mapped `"-1"` to `-1`, and `-1` is the NixOS module default (`nix/modules/services/iglu-cache.nix:305`). It either fails validation or stores `NaN`, and the modified check is true on every boot.
   - **Fix:** restore the `"-1"` handling and validate `expires_at` as an ISO datetime or `"-1"`.

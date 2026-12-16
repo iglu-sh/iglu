@@ -7,6 +7,7 @@ import {
     IPFiltering,
     MakeRestResponse,
 } from "@iglu-sh/shared/utils";
+import verify_deployment_key_expiry from "@iglu-sh/shared/utils/cache/verify_deployment_key_expiry";
 import { error_response_schema } from "@iglu-sh/shared/utils/zod/zod_rest_schemas";
 import type { Request, Response } from "express";
 import z from "zod";
@@ -90,7 +91,7 @@ export const get = [
 
         const bearer_token = parsed_expected_header.data.authorization.split(" ")[1] as string;
         const token_in_db = await new Deployment_keys().getByHash(hashApiKey(bearer_token));
-        if (token_in_db === null) {
+        if (token_in_db === null || !verify_deployment_key_expiry(token_in_db)) {
             return res.status(401).json(
                 MakeRestResponse(401, "Unauthorized", true, {
                     error_details: "You are not permitted to view this deployment",

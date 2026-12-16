@@ -8,6 +8,7 @@ import {
     IPFiltering,
     MakeRestResponse,
 } from "@iglu-sh/shared/utils";
+import verify_deployment_key_expiry from "@iglu-sh/shared/utils/cache/verify_deployment_key_expiry";
 import { error_response_schema } from "@iglu-sh/shared/utils/zod/zod_rest_schemas";
 import type { Request, Response } from "express";
 import bodyParser from "express";
@@ -106,8 +107,14 @@ export const post = [
         }
 
         const deploy_key = await new Deployment_keys().getByHash(hashApiKey(auth_token));
-        if (deploy_key === null || deploy_key.type !== "activate") {
-            Logger.debug(`Got invalid request to api/v2/deploy/activate (no deployment key in db)`);
+        if (
+            deploy_key === null ||
+            deploy_key.type !== "activate" ||
+            !verify_deployment_key_expiry(deploy_key)
+        ) {
+            Logger.debug(
+                `Got invalid request to api/v2/deploy/activate (no deployment key in db or deployment key is expired)`,
+            );
             return res.status(401).json(
                 MakeRestResponse(401, "Forbidden", true, {
                     error_details: "You are not authorized to activate any deployments",

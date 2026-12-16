@@ -1,6 +1,6 @@
+import type { MockResponse } from "@iglu-sh/shared/utils/expressUnitTests/createMockResponse";
+import { createMockResponse } from "@iglu-sh/shared/utils/expressUnitTests/createMockResponse";
 import type { NextFunction, Request, Response } from "express";
-import type { MockResponse } from "@/shared/utils/expressUnitTests/createMockResponse";
-import { createMockResponse } from "@/shared/utils/expressUnitTests/createMockResponse";
 
 /**
  * @description Runs a given endpoint and all of its middlewares and returns the earliest response (i.e if a middleware fires and returns a request before the actual function, then that is returned)

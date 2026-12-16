@@ -198,7 +198,7 @@ export const config_schema = z.object({
                 .object({
                     name: z.string(),
                     type: z.enum(["agent", "activate"]),
-                    expires_at: z.union([z.iso.datetime(), z.string()]),
+                    expires_at: z.union([z.iso.datetime(), z.enum(["-1"])]),
                     tenant: z.string(),
                     in_file: z.string().nullable().default(null),
                     generated: z.boolean().default(false),

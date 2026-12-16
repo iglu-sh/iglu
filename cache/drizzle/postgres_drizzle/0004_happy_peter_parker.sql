@@ -1,0 +1,1 @@
+ALTER TABLE "deployment_keys" ALTER COLUMN "expires_at" DROP DEFAULT;
